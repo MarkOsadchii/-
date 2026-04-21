@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой сайт</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg: #ffffff;
+            --bg-alt: #f8fafc;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            color: var(--text); background: var(--bg); line-height: 1.6;
+        }
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 5%; background: var(--bg); position: sticky; top: 0;
+            box-shadow: var(--shadow); z-index: 10;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+        nav a {
+            margin-left: 1.5rem; text-decoration: none; color: var(--text);
+            font-weight: 500; transition: color 0.2s;
+        }
+        nav a:hover { color: var(--primary); }
+        .hero {
+            text-align: center; padding: 5rem 1rem; background: var(--bg-alt);
+        }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.2rem; color: var(--text-light); max-width: 600px; margin: 0 auto 2rem; }
+        .btn {
+            display: inline-block; padding: 0.8rem 2rem; background: var(--primary);
+            color: white; text-decoration: none; border-radius: var(--radius);
+            font-weight: 500; transition: background 0.2s; border: none; cursor: pointer; font-size: 1rem;
+        }
+        .btn:hover { background: var(--primary-dark); }
+        .features {
+            padding: 4rem 5%; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem; max-width: 1200px; margin: 0 auto;
+        }
+        .card {
+            background: var(--bg); padding: 2rem; border-radius: var(--radius);
+            box-shadow: var(--shadow); text-align: center;
+        }
+        .card h3 { margin-bottom: 0.5rem; }
+        .about {
+            padding: 4rem 5%; background: var(--bg-alt); text-align: center;
+        }
+        .contact {
+            padding: 4rem 5%; max-width: 600px; margin: 0 auto;
+        }
+        .contact form { display: flex; flex-direction: column; gap: 1rem; }
+        input, textarea {
+            padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px;
+            font-size: 1rem; font-family: inherit;
+        }
+        footer {
+            text-align: center; padding: 2rem; background: var(--text); color: white; margin-top: 2rem;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            nav { display: none; } /* Для полной мобильной версии можно добавить бургер-меню */
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">МойСайт</div>
+        <nav>
+            <a href="#home">Главная</a>
+            <a href="#features">Услуги</a>
+            <a href="#about">О нас</a>
+            <a href="#contact">Контакты</a>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>Создаём будущее вместе</h1>
+        <p>Современный, быстрый и адаптивный сайт для вашего бизнеса или личного проекта.</p>
+        <a href="#contact" class="btn">Связаться с нами</a>
+    </section>
+
+    <section id="features" class="features">
+        <div class="card">
+            <h3>⚡ Быстро</h3>
+            <p>Оптимизированная загрузка и плавная работа на всех устройствах.</p>
+        </div>
+        <div class="card">
+            <h3>📱 Адаптивно</h3>
+            <p>Идеально отображается на телефонах, планшетах и компьютерах.</p>
+        </div>
+        <div class="card">
+            <h3>🎨 Современный дизайн</h3>
+            <p>Чистый интерфейс, приятные цвета и удобная навигация.</p>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>О нас</h2>
+        <p style="max-width: 700px; margin: 1rem auto 0;">
+            Мы команда разработчиков и дизайнеров, которые любят создавать качественные цифровые продукты.
+            Наша цель — помочь вам выделиться в интернете и достичь ваших целей.
+        </p>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2 style="text-align: center; margin-bottom: 1.5rem;">Напишите нам</h2>
+        <form onsubmit="event.preventDefault(); alert('Спасибо! Ваше сообщение отправлено (демо).');">
+            <input type="text" placeholder="Ваше имя" required>
+            <input type="email" placeholder="Email" required>
+            <textarea rows="4" placeholder="Сообщение" required></textarea>
+            <button type="submit" class="btn">Отправить</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 МойСайт. Все права защищены.</p>
+    </footer>
+</body>
+</html>
